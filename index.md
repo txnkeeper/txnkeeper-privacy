@@ -1,12 +1,12 @@
 # TxnKeeper Privacy Policy
 
-Nov 5, 2026 · @txn
+Nov 12, 2026 · @txnkeeper
 
 ## 1. Introduction
 
 TxnKeeper stores your financial records on your phone and does not send them to us. This policy explains what the app handles, which permissions it uses, and the few cases where information leaves your device.
 
-TxnKeeper (the "app") is an Android app for recording transactions, managing accounts, scanning receipts and adding entries by voice. It is published by Manveer Singh ("we", "us", "our"). This policy was last updated on 5 November 2026 and applies to app version 1.0 and later.
+TxnKeeper (the "app") is an Android app for recording transactions, managing accounts, scanning receipts and adding entries by voice. It is published by Manveer Singh ("we", "us", "our"). This policy was last updated on 12 November 2026 and applies to app version 1.0 and later.
 
 | Topic | Answer |
 | --- | --- |
@@ -15,7 +15,7 @@ TxnKeeper (the "app") is an Android app for recording transactions, managing acc
 | Advertising, advertising ID or ad networks | None |
 | Analytics or crash reporting that we run | None |
 | Selling or sharing your data for advertising | Never |
-| Network use | A one-time speech-model download, and technical diagnostics sent by Google ML Kit (section 4) |
+| Network use | A one-time speech-model download (about 57 MB) that the app asks you to approve first, and technical diagnostics sent by Google ML Kit (section 4) |
 
 ## 2. Information we collect
 
@@ -29,9 +29,11 @@ We do not collect any personal information ourselves. The app handles the inform
 | Photos taken in the app | Saved to the Pictures/TxnKeeper folder in your gallery so you can keep or delete them. They are not uploaded by the app. |
 | Voice recordings | Recorded only after you tap the mic button, for at most 30 seconds. The audio is kept in memory, turned into text on your device, and then discarded. It is never saved as a file. |
 | Text from a scan or voice entry | Shown to you first. It is saved only if you fill the form and save the transaction. |
-| App setting: light, dark or system theme | Saved on your device. |
+| App settings: light, dark or system theme, your list of payment methods, and whether voice tips and first-use hints are shown | Saved on your device. |
+| Totals and charts on the Stats screen | Worked out on your device from the transactions you saved. Nothing is sent or stored separately. |
+| Speech model file | Downloaded once into the app's private storage (section 4). It contains no personal data. |
 | Files you export or import (CSV, PDF) | You pick the location with the Android file picker. The app does not keep a copy and cannot see other files. |
-| Text you copy with the Copy button | Placed on your device clipboard only when you tap Copy. |
+| Feedback you choose to send | Tapping Send feedback opens your own email app with a message addressed to txnkeeper@gmail.com. The app adds only its version number to the subject and none of your records. We receive the message only if you send it. |
 
 **Permissions the app requests**
 
@@ -52,8 +54,9 @@ The app uses your information only to run the features you ask for, and only on 
 - Store, search, filter and total your transactions and account balances.
 - Read text from a receipt image and suggest values for the transaction form.
 - Turn a short voice recording into text and suggest values for the form.
+- Show totals and charts of your spending and income on the Stats screen.
 - Export your records to CSV or PDF, and import them from CSV.
-- Remember your theme choice.
+- Remember your settings, such as your theme choice and payment-method list.
 
 We do not use your information for advertising, profiling, analytics or automated decisions about you, and we never sell it.
 
@@ -68,9 +71,9 @@ We do not sell, rent or share your information with anyone for marketing or adve
 | [Google ML Kit](https://developers.google.com/ml-kit/android-data-disclosure) (text recognition) | Reads text from receipt images on your device | Google's published disclosure lists technical data: device model and OS version, the app's package name and version, a per-installation identifier not meant to identify you, performance metrics, error codes and feature events. It does not list image content or recognized text. |
 | [Hugging Face](https://huggingface.co/privacy) (model hosting) | Hosts the speech-recognition model file the app downloads the first time you use voice input | Standard request details such as your IP address and device or browser information, which Hugging Face records under its own privacy policy. We do not receive them. |
 
-The speech model runs entirely on your device. After the download, voice input needs no internet connection and no audio leaves the phone.
+The speech model runs entirely on your device. Before the first download the app asks "Download essential resources?" and tells you the size (about 57 MB), and nothing is downloaded unless you agree. After the download, voice input needs no internet connection and no audio leaves the phone.
 
-Android system tools you choose to use, such as the photo picker, share sheet and file picker, move data between apps on your device under your control. If you installed the app from Google Play, Google handles install and update data under its own terms.
+Android system tools you choose to use, such as the photo picker, share sheet and file picker, move data between apps on your device under your control. If you tap Send feedback, your email app and email provider handle the message you send under their own terms. If you installed the app from Google Play, Google handles install and update data under its own terms.
 
 We may disclose information only if the law requires it. Because we hold none of your transaction data, we would have nothing to hand over.
 
@@ -85,6 +88,7 @@ Your records live only in the app's private storage on your phone, and they stay
 **Retention and deletion.**
 
 - Deleting a transaction or account in the app removes it from the database.
+- Settings → Delete data permanently deletes all your transactions and accounts, or one chosen account with its transactions. It asks you to type a confirmation phrase first, cannot be undone, and puts your payment-method list back to the defaults. Because there is no cloud backup, deleted data cannot be recovered.
 - Clearing the app's storage or uninstalling the app removes the database, your settings and the downloaded speech model.
 - Photos saved to Pictures/TxnKeeper and files you exported are outside the app's private storage. They stay until you delete them yourself.
 
@@ -94,7 +98,7 @@ You control your data directly, because it is on your device and we hold no copy
 
 - **Access and portability:** export your transactions to CSV or PDF in Settings, any time.
 - **Correction:** edit any transaction or account in the app.
-- **Erasure:** delete transactions or accounts in the app, clear the app's storage, or uninstall.
+- **Erasure:** delete transactions or accounts in the app, use Settings → Delete data, clear the app's storage, or uninstall. Photos saved to your gallery are not removed by Delete data, so delete them in your gallery.
 - **Withdraw consent:** turn off the camera or microphone permission in Android Settings, or stop using the feature.
 
 Laws may give you further rights. Under India's Digital Personal Data Protection Act, 2023 these include the right to access information, to correction and erasure, to grievance redressal, and to nominate another person to exercise your rights. Under the EU and UK GDPR they also include restriction, objection and the right to complain to your local data protection authority. Under California law they include the right to know, delete and correct, and to opt out of the sale or sharing of personal information, which we do not do.
