@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How the TxnKeeper Android app handles your information.">
+<title>TxnKeeper Privacy Policy</title>
+<script>
+/* Runs before the page is drawn, so the wrong theme never flashes. Order: ?theme= in the link, saved choice, system. */
+(function () {
+  var mode = null;
+  try { mode = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+  if (mode !== "light" && mode !== "dark" && mode !== "system") {
+    try { mode = localStorage.getItem("txnkeeper-theme"); } catch (e) {}
+  }
+  if (mode === "light" || mode === "dark") document.documentElement.setAttribute("data-theme", mode);
+})();
+</script>
+<style>
+/* Same black-and-white palette as the app (ui/theme/Color.kt) */
+:root {
+  color-scheme: light;
+  --bg:#F4F4F6; --surface:#FFFFFF; --soft:#EEEFF1; --text:#0B0B0C; --muted:#5C6067;
+  --line:#E3E4E7; --ink:#0E0E10; --on-ink:#FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:#000000; --surface:#1A1A1C; --soft:#242426; --text:#F2F2F4; --muted:#A0A0A6;
+    --line:#2E2E31; --ink:#F2F2F4; --on-ink:#000000;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#000000; --surface:#1A1A1C; --soft:#242426; --text:#F2F2F4; --muted:#A0A0A6;
+  --line:#2E2E31; --ink:#F2F2F4; --on-ink:#000000;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow-wrap:break-word; }
+main { max-width:820px; margin:0 auto; padding:20px 16px 48px; }
+h1 { font-size:1.75rem; line-height:1.25; margin:20px 0 4px; }
+h2 { font-size:1.2rem; line-height:1.35; margin:0 0 12px; }
+h3 { font-size:1rem; margin:22px 0 8px; }
+a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
+a:focus-visible, button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.meta { color:var(--muted); margin:0; }
+.num { color:var(--muted); }
+.theme { display:none; justify-content:flex-end; }
+.js .theme { display:flex; }
+.theme div { display:flex; gap:2px; padding:3px; background:var(--surface); border:1px solid var(--line); border-radius:999px; }
+.theme button { font:inherit; font-size:.875rem; min-height:36px; padding:4px 16px; border:0; border-radius:999px; background:transparent; color:var(--muted); cursor:pointer; }
+.theme button[aria-pressed="true"] { background:var(--ink); color:var(--on-ink); }
+nav, section { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; margin-top:16px; scroll-margin-top:12px; }
+nav h2 { font-size:1rem; }
+nav ol { margin:0; padding-left:22px; }
+nav li { padding:2px 0; }
+section > :last-child { margin-bottom:0; }
+ul { padding-left:22px; }
+li { margin-bottom:6px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; font-size:.94rem; }
+th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+th { background:var(--soft); }
+footer { color:var(--muted); font-size:.875rem; text-align:center; margin-top:24px; }
+/* Phones: each table row becomes a small stacked block, so nothing scrolls sideways */
+@media (max-width:600px) {
+  table, tbody, tr, td { display:block; width:100%; }
+  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  tr { background:var(--soft); border-radius:12px; padding:10px 12px; margin-bottom:10px; }
+  td { border:0; padding:3px 0; }
+  td::before { content:attr(data-label); display:block; font-size:.75rem; font-weight:600; color:var(--muted); }
+}
+@media print {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --bg:#fff; --surface:#fff; --soft:#f2f2f2; --text:#000; --muted:#444; --line:#ccc; }
+  .theme { display:none !important; }
+  nav, section { border:0; padding:0; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="theme"><div role="group" aria-label="Colour theme">
+<button type="button" data-mode="system">Auto</button>
+<button type="button" data-mode="light">Light</button>
+<button type="button" data-mode="dark">Dark</button>
+</div></div>
+<header>
+<h1>TxnKeeper Privacy Policy</h1>
+<p class="meta">Last updated: 27 November 2026</p>
+</header>
+<nav aria-labelledby="toc-title">
+<h2 id="toc-title">Contents</h2>
+<ol>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#information">Information the app handles</a></li>
+<li><a href="#use">How information is used</a></li>
+<li><a href="#sharing">Sharing and third-party services</a></li>
+<li><a href="#storage">Storage, security and retention</a></li>
+<li><a href="#rights">Your rights and choices</a></li>
+<li><a href="#children">Children's privacy</a></li>
+<li><a href="#regions">International transfers and regional notes</a></li>
+<li><a href="#changes">Changes to this policy and data breaches</a></li>
+<li><a href="#contact">Contact and Grievance Officer</a></li>
+</ol>
+</nav>
+<section id="introduction">
+<h2><span class="num">1.</span> Introduction</h2>
+<p>TxnKeeper (the "app") is an Android app for recording transactions, managing accounts, scanning receipts and adding entries by voice. It is published by Manveer Singh ("we", "us", "our"). This policy explains what the app handles, which permissions it uses, and when information leaves your device. It applies to app version 1.0 and later.</p>
+<p>Your records are saved on your phone and the app does not send them to us. <strong>One thing to know first:</strong> on Android 13 and later, "Fast voice entry" is on by default and gives your voice recording to your phone's speech recognition service, which may send it over the internet (section 4).</p>
+<table>
+<thead><tr><th scope="col">Topic</th><th scope="col">Answer</th></tr></thead>
+<tbody>
+<tr><td data-label="Topic">Account or sign-up required</td><td data-label="Answer">No</td></tr>
+<tr><td data-label="Topic">Your transactions stored on our servers</td><td data-label="Answer">None. We run no server for the app</td></tr>
+<tr><td data-label="Topic">Advertising, advertising ID or ad networks</td><td data-label="Answer">None</td></tr>
+<tr><td data-label="Topic">Analytics or crash reporting that we run</td><td data-label="Answer">None</td></tr>
+<tr><td data-label="Topic">Selling or sharing your data for advertising</td><td data-label="Answer">Never</td></tr>
+<tr><td data-label="Topic">Voice audio leaving your phone</td><td data-label="Answer">Possible with Fast voice entry, which you can turn off (section 4)</td></tr>
+<tr><td data-label="Topic">Other network use</td><td data-label="Answer">A speech-model download (about 57 MB) that starts automatically, and technical diagnostics sent by Google ML Kit</td></tr>
+</tbody>
+</table>
+</section>
+<section id="information">
+<h2><span class="num">2.</span> Information the app handles</h2>
+<p>We do not receive any of your records. The app handles the information below, and you choose what to enter. The only information we receive is what you send us yourself, such as a feedback email.</p>
+<table>
+<thead><tr><th scope="col">Information</th><th scope="col">How it is handled</th></tr></thead>
+<tbody>
+<tr><td data-label="Information">Transactions: title, amount, income or expense, date and time, payment method, notes, tags and bill items</td><td data-label="How it is handled">Saved in a database in the app's private storage on your phone.</td></tr>
+<tr><td data-label="Information">Accounts: name, type, opening balance</td><td data-label="How it is handled">Saved in the same on-device database.</td></tr>
+<tr><td data-label="Information">Receipt images: taken with the in-app camera, picked with the Android photo picker, or shared to TxnKeeper from another app</td><td data-label="How it is handled">Text and a suggested title are read on your device by Google ML Kit (text recognition and image labeling). If <strong>Include image</strong> is ticked when you save (it is by default, and you can change this), a resized copy is kept in the app's private storage with the transaction. Your original picture is not changed.</td></tr>
+<tr><td data-label="Information">Photos taken with the in-app camera</td><td data-label="How it is handled">The full-size photo is a temporary file in the app's cache, not in your gallery. Older temporary photos are cleared when you take another one. A receipt copy goes to your gallery (Pictures/TxnKeeper) only if you tap <strong>Save to gallery</strong>.</td></tr>
+<tr><td data-label="Information">Voice recordings</td><td data-label="How it is handled">At most 30 seconds each. Audio is held in memory while it is turned into text. The app does not save it as a file. With Fast voice entry, it is also given to your phone's speech service (section 4).</td></tr>
+<tr><td data-label="Information">Text from a scan or voice entry</td><td data-label="How it is handled">Used to fill in the form. It becomes part of your records when you save the transaction.</td></tr>
+<tr><td data-label="Information">App settings and preferences</td><td data-label="How it is handled">Saved on your device. Examples: theme, default account, type and payment method, payment-method list, voice and image options, last widget button used, and whether tutorials have been shown.</td></tr>
+<tr><td data-label="Information">Stats, charts, search and widgets</td><td data-label="How it is handled">Worked out or run on your device. Nothing is sent to us.</td></tr>
+<tr><td data-label="Information">Files you import or export (CSV, ZIP, PDF)</td><td data-label="How it is handled">You pick the file or location with the Android file picker. A ZIP export includes receipt images, and a PDF can include them too. A PDF preview uses a temporary file that is then deleted.</td></tr>
+<tr><td data-label="Information">Transactions you share</td><td data-label="How it is handled">Sent as text, PDF or CSV through the Android share sheet to the app you pick. This can include titles, amounts, dates, payment methods, account names and notes. CSV also includes tags. A shared file is kept in the app's cache until the next file is shared or the cache is cleared.</td></tr>
+<tr><td data-label="Information">Feedback you choose to send</td><td data-label="How it is handled"><strong>Send feedback</strong> opens your email app with a message to <a href="mailto:txnkeeper@gmail.com">txnkeeper@gmail.com</a>. The app fills in its version, your Android version and your device model. You can edit or remove them. It adds none of your records. If you send it, we receive your email address and whatever the message contains.</td></tr>
+</tbody>
+</table>
+<h3>Permissions</h3>
+<table>
+<thead><tr><th scope="col">Permission</th><th scope="col">Why</th><th scope="col">When</th></tr></thead>
+<tbody>
+<tr><td data-label="Permission">Camera</td><td data-label="Why">To photograph receipts</td><td data-label="When">Asked when you use the camera screen</td></tr>
+<tr><td data-label="Permission">Microphone</td><td data-label="Why">To enter transactions by voice</td><td data-label="When">Asked when you first use voice entry, which can be as soon as the voice screen opens</td></tr>
+<tr><td data-label="Permission">Notifications</td><td data-label="Why">To show the progress of the speech-model download</td><td data-label="When">Asked once on Android 13 and later, while the model still needs downloading. The download continues if you refuse</td></tr>
+<tr><td data-label="Permission">Internet and network status</td><td data-label="Why">For the speech-model download and Google ML Kit diagnostics</td><td data-label="When">Granted at install, with no prompt</td></tr>
+</tbody>
+</table>
+<p>You can refuse or withdraw the camera, microphone and notification permissions in Android Settings. You can still type entries and pick images from your gallery.</p>
+<p><strong>Listen automatically:</strong> this setting is on by default. Once the speech model is ready, opening the voice screen can start recording without another tap. Recording stops after a short pause in your speech, after about 8 seconds if no speech is heard, or at 30 seconds. You can turn this off in Settings, then Defaults.</p>
+<p><strong>What the app does not ask for:</strong> access to your contacts, SMS messages, call logs or location, and it needs no login. It does not read your advertising ID. Anything you type, scan or say (for example a person's name, or a screenshot of a bank message) is handled as described above.</p>
+</section>
+<section id="use">
+<h2><span class="num">3.</span> How information is used</h2>
+<p>The app uses your information to run the features you use:</p>
+<ul>
+<li>Save, search, filter and total your transactions and account balances.</li>
+<li>Read a receipt image and suggest values for the transaction form.</li>
+<li>Turn a voice recording into text and suggest values for the form.</li>
+<li>Show statistics and charts.</li>
+<li>Import, export and share records when you ask.</li>
+<li>Remember your settings.</li>
+</ul>
+<p>We use a message you send us only to reply, fix problems and handle your request. We do not use your information for advertising or profiling, and we never sell it.</p>
+<p><strong>Legal basis.</strong> Where a law such as India's Digital Personal Data Protection Act, 2023 or the EU GDPR requires one, we rely on your consent. You can withdraw it as described in section 6. Withdrawing does not affect what was done before.</p>
+</section>
+<section id="sharing">
+<h2><span class="num">4.</span> Sharing and third-party services</h2>
+<p>We do not sell or rent your information, or share it for marketing or advertising. The services below can receive limited data. Each handles it under its own terms and privacy policy.</p>
+<table>
+<thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">What it may receive</th></tr></thead>
+<tbody>
+<tr><td data-label="Service">Your phone's speech recognition service (often <a href="https://policies.google.com/privacy" rel="noopener">Google's</a>)</td><td data-label="What it does">Fast voice entry</td><td data-label="What it may receive">Your voice audio, sent to the service as you speak, with a request for English (India) text. The service may process it on its servers. Your saved records are not sent.</td></tr>
+<tr><td data-label="Service"><a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">Google ML Kit</a></td><td data-label="What it does">Text recognition and image labeling on your device</td><td data-label="What it may receive">Technical data. Google's disclosure lists device and app information, a per-installation identifier not meant to identify you or your device, performance measurements, settings such as image format and resolution, input and output size, feature version, event types and error codes.</td></tr>
+<tr><td data-label="Service"><a href="https://huggingface.co/privacy" rel="noopener">Hugging Face</a></td><td data-label="What it does">Hosts the speech-model file</td><td data-label="What it may receive">Standard connection details, such as your IP address. The app sends none of your records or audio with the download.</td></tr>
+</tbody>
+</table>
+<h3>Voice entry</h3>
+<ul>
+<li><strong>Fast voice entry</strong> works on Android 13 and later when a speech recognition service is available. It is <strong>on by default</strong>. Your phone decides which service is used and whether it processes audio online or on the device.</li>
+<li><strong>To keep voice audio on your phone,</strong> turn off <strong>Fast voice entry</strong> in Settings, then Defaults, before you use voice entry. The app then uses only the Whisper model on your device.</li>
+<li><strong>Whisper</strong> runs entirely on your device. It is used when Fast voice entry is off or unavailable, or gives no usable result. With <strong>Double-check voice</strong> on (the default), it also checks the same recording on your phone after the fast result.</li>
+<li><strong>Speech-model download:</strong> when you open the app and the model is not on your phone, a download of about 57 MB starts automatically, over Wi-Fi or mobile data. Mobile data charges may apply. An unfinished download is tried again later. The model contains none of your data.</li>
+</ul>
+<h3>Other cases</h3>
+<p>When you share transactions or save files to a cloud-storage location, the app or provider you choose handles that copy under its own terms. The same applies to your email provider when you send feedback, and to Google Play if you install the app from it. The About screen's privacy policy link opens this page in your browser. The page is hosted on GitHub Pages, so GitHub may log your IP address under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">privacy statement</a>.</p>
+<p>We may disclose information we hold, such as emails you sent us, if the law requires it. We do not hold your transaction records.</p>
+</section>
+<section id="storage">
+<h2><span class="num">5.</span> Storage, security and retention</h2>
+<p>Your records, kept receipt images, settings and the speech model are stored in the app's private storage on your phone.</p>
+<p><strong>Security.</strong> Android's app sandbox is designed to keep other apps from reading this data. We do not add our own encryption to the database or receipt images, so use a screen lock and keep Android up to date. Exported, shared and gallery copies are outside this protection. The Google ML Kit disclosure says its data is encrypted in transit using HTTPS, and the speech model is downloaded over HTTPS. Audio handled by your speech service is protected under that provider's terms.</p>
+<p><strong>Backups and phone transfers.</strong> The app turns off Android's automatic app backup. On Android 12 and later, a direct device-to-device transfer to a new phone may still copy app data, depending on the phone. Do not rely on this: export a ZIP (with images) or a CSV to keep your own copy.</p>
+<h3>Retention and deletion</h3>
+<ul>
+<li>Records stay on your phone until you delete them, clear the app's storage or uninstall.</li>
+<li>Deleting a transaction or account removes it from the database. Deleting an account also removes its transactions. The app removes receipt images that are no longer needed, in some cases at a later app start after at least a day.</li>
+<li><strong>Settings, then Delete data</strong> deletes one chosen account with its transactions and images, or all data. The all-data option removes all transactions, receipt images and accounts (one empty default account remains), and resets payment methods to the defaults. <strong>Your tags, other settings and the speech model remain.</strong></li>
+<li>To remove everything the app keeps in its private storage, clear the app's storage in Android Settings or uninstall the app.</li>
+<li>Gallery copies and exported or shared files stay until you delete them where they are saved.</li>
+<li>We keep emails you send us only as long as needed to handle your request or meet a legal duty. You can ask us to delete them.</li>
+</ul>
+</section>
+<section id="rights">
+<h2><span class="num">6.</span> Your rights and choices</h2>
+<ul>
+<li><strong>Access and portability:</strong> export your records as CSV, ZIP or PDF in Settings.</li>
+<li><strong>Correction:</strong> edit your transactions and accounts in the app.</li>
+<li><strong>Erasure:</strong> use the deletion options in section 5.</li>
+<li><strong>Withdraw consent:</strong> turn off a permission in Android Settings, turn off Fast voice entry or Listen automatically in the app, or stop using a feature.</li>
+</ul>
+<p>Laws may give you further rights. India's Digital Personal Data Protection Act, 2023 provides for access to information, correction and erasure, grievance redressal and nomination, as its provisions take effect. The EU and UK GDPR also provide for restriction, objection and complaints to a data protection authority. California law includes rights to know, delete and correct, and to opt out of the sale or sharing of personal information.</p>
+<p>We cannot see or change the records on your phone. For emails you sent us, write to us. For data handled by a third party in section 4, contact that provider, or ask us to help direct your request.</p>
+<p><strong>Complaints.</strong> Contact our Grievance Officer (section 10). We aim to reply within 30 days, and within any period the law sets. You may also complain to your local data protection authority, or in India to the Data Protection Board of India as the law provides.</p>
+</section>
+<section id="children">
+<h2><span class="num">7.</span> Children's privacy</h2>
+<p>TxnKeeper is a personal finance tool for adults and is not directed at children under 18. We do not knowingly collect personal data from children. A young person should use the app only with a parent or guardian's guidance. If you believe a child has sent us personal data, write to us and we will act on it promptly.</p>
+</section>
+<section id="regions">
+<h2><span class="num">8.</span> International transfers and regional notes</h2>
+<p>Providers in section 4 may process data on servers outside your country. If you email us, our email provider may also do so.</p>
+<p><strong>India.</strong> The Digital Personal Data Protection Rules, 2025 were notified in November 2025. Main duties such as notice, security safeguards, breach reporting and data principal rights are scheduled to apply from about May 2027. This policy is available in English.</p>
+<p><strong>European Economic Area and United Kingdom.</strong> Your records stay under your control on your phone, apart from the cases in section 4. For personal data we do receive, such as emails, we are the controller. Your rights are summarised in section 6.</p>
+<p><strong>California.</strong> We do not sell personal information or share it for cross-context behavioural advertising.</p>
+</section>
+<section id="changes">
+<h2><span class="num">9.</span> Changes to this policy and data breaches</h2>
+<p>We will update this policy when the app's data practices or the law change, and change the date at the top. For a material change, such as a new permission or a new third-party service, we will tell you in the app or on the store listing before it takes effect.</p>
+<p><strong>27 November 2026:</strong> updated to describe Fast voice entry, automatic listening, the automatic speech-model download, saved receipt images, image labeling, tags and bill items, sharing and ZIP files, notifications, feedback details, deletion and phone transfers.</p>
+<p>We keep no server copy of your records. If we learn of a breach affecting personal data we do hold, such as emails, we will notify affected people and authorities as the law requires.</p>
+</section>
+<section id="contact">
+<h2><span class="num">10.</span> Contact and Grievance Officer</h2>
+<p>Write to us with any privacy question, request or complaint, or for support and suggestions.</p>
+<table>
+<thead><tr><th scope="col">Detail</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><td data-label="Detail">Developer and Grievance Officer</td><td data-label="Value">Manveer Singh</td></tr>
+<tr><td data-label="Detail">Email</td><td data-label="Value"><a href="mailto:txnkeeper@gmail.com">txnkeeper@gmail.com</a></td></tr>
+<tr><td data-label="Detail">Response time</td><td data-label="Value">Within 30 days, and within any period set by law</td></tr>
+</tbody>
+</table>
+</section>
+<footer>TxnKeeper &middot; Manveer Singh</footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll(".theme button");
+  function show() {
+    var current = root.getAttribute("data-theme") || "system";
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === current)); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var mode = b.dataset.mode;
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+      try { localStorage.setItem("txnkeeper-theme", mode); } catch (e) {}
+      /* drop ?theme= so a reload keeps the new choice */
+      try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+      show();
+    });
+  });
+  root.classList.add("js");
+  show();
+})();
+</script>
+</body>
+</html>
