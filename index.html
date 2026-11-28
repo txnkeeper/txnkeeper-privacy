@@ -59,21 +59,46 @@ nav li { padding:2px 0; }
 section > :last-child { margin-bottom:0; }
 ul { padding-left:22px; }
 li { margin-bottom:6px; }
-table { width:100%; border-collapse:collapse; margin:14px 0; font-size:.94rem; }
-th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
-th { background:var(--soft); }
-footer { color:var(--muted); font-size:.875rem; text-align:center; margin-top:24px; }
-/* Phones: each table row becomes a small stacked block, so nothing scrolls sideways */
+table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; margin:14px 0; font-size:.94rem; line-height:1.5; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+th + th, td + td { border-left:1px solid var(--line); }
+th { background:var(--ink); color:var(--on-ink); font-size:.875rem; font-weight:700; line-height:1.35; vertical-align:middle; }
+th + th { border-left-color:var(--muted); }
+tbody tr:last-child td { border-bottom:0; }
+tbody tr:nth-child(even) td { background:var(--soft); }
+td:first-child { font-weight:600; }
+.two th:first-child { width:32%; }
+.three th:first-child { width:24%; }
+.three th:nth-child(2) { width:34%; }
+.services th:first-child { width:28%; }
+.services th:nth-child(2) { width:27%; }
+/* Phones: keep real columns, with tighter spacing so every table fits the screen */
 @media (max-width:600px) {
-  table, tbody, tr, td { display:block; width:100%; }
-  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  tr { background:var(--soft); border-radius:12px; padding:10px 12px; margin-bottom:10px; }
-  td { border:0; padding:3px 0; }
-  td::before { content:attr(data-label); display:block; font-size:.75rem; font-weight:600; color:var(--muted); }
+  main { padding-left:10px; padding-right:10px; }
+  nav, section { padding:16px 10px; }
+  table { font-size:.8125rem; line-height:1.45; border-radius:10px; }
+  th, td { padding:8px 6px; }
+  th { font-size:.75rem; }
+  .two th:first-child { width:34%; }
+  .three th:first-child { width:32%; }
+  .three th:nth-child(2) { width:30%; }
+  .services th:first-child { width:29%; }
+  .services th:nth-child(2) { width:26%; }
+}
+@media (max-width:359px) {
+  main { padding-left:8px; padding-right:8px; }
+  nav, section { padding:14px 7px; }
+  table { font-size:.75rem; }
+  th { font-size:.6875rem; }
+  th, td { padding:7px 4px; }
+  .three th:first-child { width:34%; }
 }
 @media print {
   :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --bg:#fff; --surface:#fff; --soft:#f2f2f2; --text:#000; --muted:#444; --line:#ccc; }
   .theme { display:none !important; }
+  th { background:#f2f2f2; color:#000; }
+  th + th { border-left-color:#ccc; }
+  table { overflow:visible; }
   nav, section { border:0; padding:0; }
 }
 </style>
@@ -108,46 +133,46 @@ footer { color:var(--muted); font-size:.875rem; text-align:center; margin-top:24
 <h2><span class="num">1.</span> Introduction</h2>
 <p>TxnKeeper (the "app") is an Android app for recording transactions, managing accounts, scanning receipts and adding entries by voice. It is published by Manveer Singh ("we", "us", "our"). This policy explains what the app handles, which permissions it uses, and when information leaves your device. It applies to app version 1.0 and later.</p>
 <p>Your records are saved on your phone and the app does not send them to us. <strong>One thing to know first:</strong> on Android 13 and later, "Fast voice entry" is on by default and gives your voice recording to your phone's speech recognition service, which may send it over the internet (section 4).</p>
-<table>
-<thead><tr><th scope="col">Topic</th><th scope="col">Answer</th></tr></thead>
+<table class="two">
+<thead><tr><th scope="col">Privacy topic</th><th scope="col">Short answer</th></tr></thead>
 <tbody>
-<tr><td data-label="Topic">Account or sign-up required</td><td data-label="Answer">No</td></tr>
-<tr><td data-label="Topic">Your transactions stored on our servers</td><td data-label="Answer">None. We run no server for the app</td></tr>
-<tr><td data-label="Topic">Advertising, advertising ID or ad networks</td><td data-label="Answer">None</td></tr>
-<tr><td data-label="Topic">Analytics or crash reporting that we run</td><td data-label="Answer">None</td></tr>
-<tr><td data-label="Topic">Selling or sharing your data for advertising</td><td data-label="Answer">Never</td></tr>
-<tr><td data-label="Topic">Voice audio leaving your phone</td><td data-label="Answer">Possible with Fast voice entry, which you can turn off (section 4)</td></tr>
-<tr><td data-label="Topic">Other network use</td><td data-label="Answer">A speech-model download (about 57 MB) that starts automatically, and technical diagnostics sent by Google ML Kit</td></tr>
+<tr><td>Account or sign-up required</td><td>No</td></tr>
+<tr><td>Your transactions stored on our servers</td><td>None. We run no server for the app</td></tr>
+<tr><td>Advertising, advertising ID or ad networks</td><td>None</td></tr>
+<tr><td>Analytics or crash reporting that we run</td><td>None</td></tr>
+<tr><td>Selling or sharing your data for advertising</td><td>Never</td></tr>
+<tr><td>Voice audio leaving your phone</td><td>Possible with Fast voice entry, which you can turn off (section 4)</td></tr>
+<tr><td>Other network use</td><td>A speech-model download (about 57 MB) that starts automatically, and technical diagnostics sent by Google ML Kit</td></tr>
 </tbody>
 </table>
 </section>
 <section id="information">
 <h2><span class="num">2.</span> Information the app handles</h2>
 <p>We do not receive any of your records. The app handles the information below, and you choose what to enter. The only information we receive is what you send us yourself, such as a feedback email.</p>
-<table>
-<thead><tr><th scope="col">Information</th><th scope="col">How it is handled</th></tr></thead>
+<table class="two">
+<thead><tr><th scope="col">Type of data</th><th scope="col">How the app handles it</th></tr></thead>
 <tbody>
-<tr><td data-label="Information">Transactions: title, amount, income or expense, date and time, payment method, notes, tags and bill items</td><td data-label="How it is handled">Saved in a database in the app's private storage on your phone.</td></tr>
-<tr><td data-label="Information">Accounts: name, type, opening balance</td><td data-label="How it is handled">Saved in the same on-device database.</td></tr>
-<tr><td data-label="Information">Receipt images: taken with the in-app camera, picked with the Android photo picker, or shared to TxnKeeper from another app</td><td data-label="How it is handled">Text and a suggested title are read on your device by Google ML Kit (text recognition and image labeling). If <strong>Include image</strong> is ticked when you save (it is by default, and you can change this), a resized copy is kept in the app's private storage with the transaction. Your original picture is not changed.</td></tr>
-<tr><td data-label="Information">Photos taken with the in-app camera</td><td data-label="How it is handled">The full-size photo is a temporary file in the app's cache, not in your gallery. Older temporary photos are cleared when you take another one. A receipt copy goes to your gallery (Pictures/TxnKeeper) only if you tap <strong>Save to gallery</strong>.</td></tr>
-<tr><td data-label="Information">Voice recordings</td><td data-label="How it is handled">At most 30 seconds each. Audio is held in memory while it is turned into text. The app does not save it as a file. With Fast voice entry, it is also given to your phone's speech service (section 4).</td></tr>
-<tr><td data-label="Information">Text from a scan or voice entry</td><td data-label="How it is handled">Used to fill in the form. It becomes part of your records when you save the transaction.</td></tr>
-<tr><td data-label="Information">App settings and preferences</td><td data-label="How it is handled">Saved on your device. Examples: theme, default account, type and payment method, payment-method list, voice and image options, last widget button used, and whether tutorials have been shown.</td></tr>
-<tr><td data-label="Information">Stats, charts, search and widgets</td><td data-label="How it is handled">Worked out or run on your device. Nothing is sent to us.</td></tr>
-<tr><td data-label="Information">Files you import or export (CSV, ZIP, PDF)</td><td data-label="How it is handled">You pick the file or location with the Android file picker. A ZIP export includes receipt images, and a PDF can include them too. A PDF preview uses a temporary file that is then deleted.</td></tr>
-<tr><td data-label="Information">Transactions you share</td><td data-label="How it is handled">Sent as text, PDF or CSV through the Android share sheet to the app you pick. This can include titles, amounts, dates, payment methods, account names and notes. CSV also includes tags. A shared file is kept in the app's cache until the next file is shared or the cache is cleared.</td></tr>
-<tr><td data-label="Information">Feedback you choose to send</td><td data-label="How it is handled"><strong>Send feedback</strong> opens your email app with a message to <a href="mailto:txnkeeper@gmail.com">txnkeeper@gmail.com</a>. The app fills in its version, your Android version and your device model. You can edit or remove them. It adds none of your records. If you send it, we receive your email address and whatever the message contains.</td></tr>
+<tr><td>Transactions: title, amount, income or expense, date and time, payment method, notes, tags and bill items</td><td>Saved in a database in the app's private storage on your phone.</td></tr>
+<tr><td>Accounts: name, type, opening balance</td><td>Saved in the same on-device database.</td></tr>
+<tr><td>Receipt images: taken with the in-app camera, picked with the Android photo picker, or shared to TxnKeeper from another app</td><td>Text and a suggested title are read on your device by Google ML Kit (text recognition and image labeling). If <strong>Include image</strong> is ticked when you save (it is by default, and you can change this), a resized copy is kept in the app's private storage with the transaction. Your original picture is not changed.</td></tr>
+<tr><td>Photos taken with the in-app camera</td><td>The full-size photo is a temporary file in the app's cache, not in your gallery. Older temporary photos are cleared when you take another one. A receipt copy goes to your gallery (Pictures/TxnKeeper) only if you tap <strong>Save to gallery</strong>.</td></tr>
+<tr><td>Voice recordings</td><td>At most 30 seconds each. Audio is held in memory while it is turned into text. The app does not save it as a file. With Fast voice entry, it is also given to your phone's speech service (section 4).</td></tr>
+<tr><td>Text from a scan or voice entry</td><td>Used to fill in the form. It becomes part of your records when you save the transaction.</td></tr>
+<tr><td>App settings and preferences</td><td>Saved on your device. Examples: theme, default account, type and payment method, payment-method list, voice and image options, last widget button used, and whether tutorials have been shown.</td></tr>
+<tr><td>Stats, charts, search and widgets</td><td>Worked out or run on your device. Nothing is sent to us.</td></tr>
+<tr><td>Files you import or export (CSV, ZIP, PDF)</td><td>You pick the file or location with the Android file picker. A ZIP export includes receipt images, and a PDF can include them too. A PDF preview uses a temporary file that is then deleted.</td></tr>
+<tr><td>Transactions you share</td><td>Sent as text, PDF or CSV through the Android share sheet to the app you pick. This can include titles, amounts, dates, payment methods, account names and notes. CSV also includes tags. A shared file is kept in the app's cache until the next file is shared or the cache is cleared.</td></tr>
+<tr><td>Feedback you choose to send</td><td><strong>Send feedback</strong> opens your email app with a message to <a href="mailto:txnkeeper@gmail.com">txnkeeper@gmail.com</a>. The app fills in its version, your Android version and your device model. You can edit or remove them. It adds none of your records. If you send it, we receive your email address and whatever the message contains.</td></tr>
 </tbody>
 </table>
 <h3>Permissions</h3>
-<table>
-<thead><tr><th scope="col">Permission</th><th scope="col">Why</th><th scope="col">When</th></tr></thead>
+<table class="three">
+<thead><tr><th scope="col">App permission</th><th scope="col">Why it is needed</th><th scope="col">When it is asked</th></tr></thead>
 <tbody>
-<tr><td data-label="Permission">Camera</td><td data-label="Why">To photograph receipts</td><td data-label="When">Asked when you use the camera screen</td></tr>
-<tr><td data-label="Permission">Microphone</td><td data-label="Why">To enter transactions by voice</td><td data-label="When">Asked when you first use voice entry, which can be as soon as the voice screen opens</td></tr>
-<tr><td data-label="Permission">Notifications</td><td data-label="Why">To show the progress of the speech-model download</td><td data-label="When">Asked once on Android 13 and later, while the model still needs downloading. The download continues if you refuse</td></tr>
-<tr><td data-label="Permission">Internet and network status</td><td data-label="Why">For the speech-model download and Google ML Kit diagnostics</td><td data-label="When">Granted at install, with no prompt</td></tr>
+<tr><td>Camera</td><td>To photograph receipts</td><td>Asked when you use the camera screen</td></tr>
+<tr><td>Microphone</td><td>To enter transactions by voice</td><td>Asked when you first use voice entry, which can be as soon as the voice screen opens</td></tr>
+<tr><td>Notifications</td><td>To show the progress of the speech-model download</td><td>Asked once on Android 13 and later, while the model still needs downloading. The download continues if you refuse</td></tr>
+<tr><td>Internet and network status</td><td>For the speech-model download and Google ML Kit diagnostics</td><td>Granted at install, with no prompt</td></tr>
 </tbody>
 </table>
 <p>You can refuse or withdraw the camera, microphone and notification permissions in Android Settings. You can still type entries and pick images from your gallery.</p>
@@ -171,12 +196,12 @@ footer { color:var(--muted); font-size:.875rem; text-align:center; margin-top:24
 <section id="sharing">
 <h2><span class="num">4.</span> Sharing and third-party services</h2>
 <p>We do not sell or rent your information, or share it for marketing or advertising. The services below can receive limited data. Each handles it under its own terms and privacy policy.</p>
-<table>
-<thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">What it may receive</th></tr></thead>
+<table class="services">
+<thead><tr><th scope="col">Service provider</th><th scope="col">What it is used for</th><th scope="col">Data it may receive</th></tr></thead>
 <tbody>
-<tr><td data-label="Service">Your phone's speech recognition service (often <a href="https://policies.google.com/privacy" rel="noopener">Google's</a>)</td><td data-label="What it does">Fast voice entry</td><td data-label="What it may receive">Your voice audio, sent to the service as you speak, with a request for English (India) text. The service may process it on its servers. Your saved records are not sent.</td></tr>
-<tr><td data-label="Service"><a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">Google ML Kit</a></td><td data-label="What it does">Text recognition and image labeling on your device</td><td data-label="What it may receive">Technical data. Google's disclosure lists device and app information, a per-installation identifier not meant to identify you or your device, performance measurements, settings such as image format and resolution, input and output size, feature version, event types and error codes.</td></tr>
-<tr><td data-label="Service"><a href="https://huggingface.co/privacy" rel="noopener">Hugging Face</a></td><td data-label="What it does">Hosts the speech-model file</td><td data-label="What it may receive">Standard connection details, such as your IP address. The app sends none of your records or audio with the download.</td></tr>
+<tr><td>Your phone's speech recognition service (often <a href="https://policies.google.com/privacy" rel="noopener">Google's</a>)</td><td>Fast voice entry</td><td>Your voice audio, sent to the service as you speak, with a request for English (India) text. The service may process it on its servers. Your saved records are not sent.</td></tr>
+<tr><td><a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">Google ML Kit</a></td><td>Text recognition and image labeling on your device</td><td>Technical data. Google's disclosure lists device and app information, a per-installation identifier not meant to identify you or your device, performance measurements, settings such as image format and resolution, input and output size, feature version, event types and error codes.</td></tr>
+<tr><td><a href="https://huggingface.co/privacy" rel="noopener">Hugging Face</a></td><td>Hosts the speech-model file</td><td>Standard connection details, such as your IP address. The app sends none of your records or audio with the download.</td></tr>
 </tbody>
 </table>
 <h3>Voice entry</h3>
@@ -237,12 +262,12 @@ footer { color:var(--muted); font-size:.875rem; text-align:center; margin-top:24
 <section id="contact">
 <h2><span class="num">10.</span> Contact and Grievance Officer</h2>
 <p>Write to us with any privacy question, request or complaint, or for support and suggestions.</p>
-<table>
-<thead><tr><th scope="col">Detail</th><th scope="col">Value</th></tr></thead>
+<table class="two">
+<thead><tr><th scope="col">Contact detail</th><th scope="col">Information</th></tr></thead>
 <tbody>
-<tr><td data-label="Detail">Developer and Grievance Officer</td><td data-label="Value">Manveer Singh</td></tr>
-<tr><td data-label="Detail">Email</td><td data-label="Value"><a href="mailto:txnkeeper@gmail.com">txnkeeper@gmail.com</a></td></tr>
-<tr><td data-label="Detail">Response time</td><td data-label="Value">Within 30 days, and within any period set by law</td></tr>
+<tr><td>Developer and Grievance Officer</td><td>Manveer Singh</td></tr>
+<tr><td>Email</td><td><a href="mailto:txnkeeper@gmail.com">txnkeeper@gmail.com</a></td></tr>
+<tr><td>Response time</td><td>Within 30 days, and within any period set by law</td></tr>
 </tbody>
 </table>
 </section>
